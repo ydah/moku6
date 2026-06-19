@@ -1,0 +1,43 @@
+# Generated from lib/moku6/config.rb with RBS::Inline
+
+module Moku6
+  class Config
+    DEFAULTS: Hash[String, untyped]
+
+    DEFAULT_CONFIG_PATH: String
+
+    # : (?Hash[Symbol, untyped] options) -> Config
+    def self.load: (?Hash[Symbol, untyped] options) -> Config
+
+    # : (Hash[String, untyped] base, Hash[String, untyped] override) -> Hash[String, untyped]
+    def self.deep_merge: (Hash[String, untyped] base, Hash[String, untyped] override) -> Hash[String, untyped]
+
+    attr_reader data: Hash[String, untyped]
+
+    attr_reader options: Hash[Symbol, untyped]
+
+    # : (Hash[String, untyped] data, ?Hash[Symbol, untyped] options) -> void
+    def initialize: (Hash[String, untyped] data, ?Hash[Symbol, untyped] options) -> void
+
+    # : () -> String?
+    def catalog_dir: () -> String?
+
+    # : () -> String?
+    def output_dir: () -> String?
+
+    # : () -> String?
+    def naming_pattern: () -> String?
+
+    # : () -> bool
+    def strict?: () -> bool
+
+    # : () -> bool
+    def warn_pii_field_names?: () -> bool
+
+    # : () -> String
+    def examples_dir: () -> String
+
+    # : (String | Symbol name) -> String?
+    def generator_out: (String | Symbol name) -> String?
+  end
+end

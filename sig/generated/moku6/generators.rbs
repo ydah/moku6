@@ -1,0 +1,13 @@
+# Generated from lib/moku6/generators.rb with RBS::Inline
+
+module Moku6
+  module Generators
+    REGISTRY: Hash[Symbol, untyped]
+
+    # : (String | Symbol name, untyped klass) -> untyped
+    def self.register: (String | Symbol name, untyped klass) -> untyped
+
+    # : (String | Symbol name, Catalog catalog, Config config) -> untyped
+    def self.build: (String | Symbol name, Catalog catalog, Config config) -> untyped
+  end
+end

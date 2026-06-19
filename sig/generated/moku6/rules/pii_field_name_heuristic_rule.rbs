@@ -1,0 +1,21 @@
+# Generated from lib/moku6/rules/pii_field_name_heuristic_rule.rb with RBS::Inline
+
+module Moku6
+  module Rules
+    # Warns when a field name looks like PII (email/phone/ssn, ...) but is not
+    # covered by privacy.masked_fields (design section 10.1, v0.2).
+    class PiiFieldNameHeuristicRule < BaseRule
+      PII_PATTERN: Regexp
+
+      # : (Event event) -> Array[Offense]
+      def check: (Event event) -> Array[Offense]
+
+      private
+
+      # Tokens that count a field as masked: the full masked path and each of its
+      # dot-separated segments (e.g. "before.email" covers "email").
+      # : (Event event) -> Array[String]
+      def masked_field_tokens: (Event event) -> Array[String]
+    end
+  end
+end

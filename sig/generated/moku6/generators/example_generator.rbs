@@ -1,0 +1,23 @@
+# Generated from lib/moku6/generators/example_generator.rb with RBS::Inline
+
+module Moku6
+  module Generators
+    # Generates a minimal sample event (envelope) satisfying required fields per definition.
+    class ExampleGenerator < BaseGenerator
+      # : (String dir) -> String
+      def write: (String dir) -> String
+
+      private
+
+      def example_for: (untyped e) -> untyped
+
+      def actor_sample: (untyped e) -> untyped
+
+      def target_sample: (untyped e) -> untyped
+
+      def metadata_sample: (untyped e) -> untyped
+
+      def sample_value: (untyped type) -> untyped
+    end
+  end
+end

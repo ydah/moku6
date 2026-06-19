@@ -1,0 +1,28 @@
+# Generated from lib/moku6/differ.rb with RBS::Inline
+
+module Moku6
+  # Detects breaking changes between two catalogs (design sections 13 / 16).
+  # Breaking changes (error): action removed, required field added, field type changed.
+  class Differ
+    @old: Catalog
+
+    @new: Catalog
+
+    # : (Catalog old_catalog, Catalog new_catalog) -> void
+    def initialize: (Catalog old_catalog, Catalog new_catalog) -> void
+
+    # : () -> Result
+    def run: () -> Result
+
+    private
+
+    # : () -> Array[Offense]
+    def removed_actions: () -> Array[Offense]
+
+    # : (Event old_event, Event new_event) -> Array[Offense]
+    def field_changes: (Event old_event, Event new_event) -> Array[Offense]
+
+    # : (Event event, String message, String rule) -> Offense
+    def breaking: (Event event, String message, String rule) -> Offense
+  end
+end

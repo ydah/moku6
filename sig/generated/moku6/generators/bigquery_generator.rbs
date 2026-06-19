@@ -1,0 +1,12 @@
+# Generated from lib/moku6/generators/bigquery_generator.rb with RBS::Inline
+
+module Moku6
+  module Generators
+    # Emits BigQuery DDL for the shared envelope (design section 12.5).
+    # Fields live in the `metadata JSON` column, consistent with section 8.
+    class BigQueryGenerator < BaseGenerator
+      # : () -> String
+      def render: () -> String
+    end
+  end
+end

@@ -1,0 +1,16 @@
+# Generated from lib/moku6/generators/event_catalog_generator.rb with RBS::Inline
+
+module Moku6
+  module Generators
+    # Emits EventCatalog (eventcatalog.dev) compatible event documents, one per
+    # action at <action>/index.md (design section 13: EventCatalog integration).
+    class EventCatalogGenerator < BaseGenerator
+      # : (String dir) -> String
+      def write: (String dir) -> String
+
+      private
+
+      def document: (untyped e) -> untyped
+    end
+  end
+end

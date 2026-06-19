@@ -1,0 +1,23 @@
+# Generated from lib/moku6/rules/base_rule.rb with RBS::Inline
+
+module Moku6
+  module Rules
+    class BaseRule
+      @config: Config
+
+      # : (Config config) -> void
+      def initialize: (Config config) -> void
+
+      # : (Event event) -> Array[Offense]
+      def check: (Event event) -> Array[Offense]
+
+      private
+
+      # : (Event event, Symbol severity, String message, ?rule: String) -> Offense
+      def offense: (Event event, Symbol severity, String message, ?rule: String) -> Offense
+
+      # : () -> String
+      def rule_id: () -> String
+    end
+  end
+end

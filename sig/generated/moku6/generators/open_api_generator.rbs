@@ -1,0 +1,20 @@
+# Generated from lib/moku6/generators/open_api_generator.rb with RBS::Inline
+
+module Moku6
+  module Generators
+    # Emits a single OpenAPI 3.1 document describing audit events as webhooks,
+    # with one component schema per action (design section 13: OpenAPI output).
+    class OpenApiGenerator < BaseGenerator
+      # : () -> String
+      def render: () -> String
+
+      private
+
+      def document: () -> untyped
+
+      def webhooks: () -> untyped
+
+      def schemas: () -> untyped
+    end
+  end
+end

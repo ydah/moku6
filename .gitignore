@@ -2,10 +2,13 @@
 /.yardoc
 /_yardoc/
 /coverage/
-/doc/
 /pkg/
 /spec/reports/
 /tmp/
+/generated/
+/examples/generated/
+*.gem
+Gemfile.lock
 
 # rspec failure tracking
 .rspec_status

@@ -1,0 +1,51 @@
+# Generated from lib/moku6/event.rb with RBS::Inline
+
+module Moku6
+  class Event
+    attr_reader data: Hash[String, untyped]
+
+    attr_reader source_path: String
+
+    # : (Hash[String, untyped]? data, source_path: String) -> void
+    def initialize: (Hash[String, untyped]? data, source_path: String) -> void
+
+    # : () -> String?
+    def action: () -> String?
+
+    # : () -> String?
+    def label: () -> String?
+
+    # : () -> String?
+    def description: () -> String?
+
+    # : () -> String?
+    def category: () -> String?
+
+    # : () -> bool
+    def required?: () -> bool
+
+    # : () -> untyped
+    def actor: () -> untyped
+
+    # : () -> untyped
+    def target: () -> untyped
+
+    # : () -> Hash[String, untyped]
+    def fields: () -> Hash[String, untyped]
+
+    # : () -> untyped
+    def privacy: () -> untyped
+
+    # : () -> untyped
+    def visibility: () -> untyped
+
+    # : () -> untyped
+    def retention: () -> untyped
+
+    # : () -> Array[untyped]
+    def examples: () -> Array[untyped]
+
+    # : () -> Hash[String, untyped]
+    def to_h: () -> Hash[String, untyped]
+  end
+end

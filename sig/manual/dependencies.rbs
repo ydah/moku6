@@ -1,0 +1,13 @@
+# Hand-written supplements for third-party gems and stdlib gaps.
+
+# senko's bundled RBS is not wired into this project's signature load path.
+Senko: untyped
+
+# YAML is an alias of Psych; both safe_load_file and SyntaxError are missing
+# from the bundled stdlib RBS.
+module Psych
+  def self.safe_load_file: (untyped path, ?permitted_classes: untyped, ?permitted_symbols: untyped, ?aliases: untyped, **untyped) -> untyped
+
+  class SyntaxError < ::StandardError
+  end
+end

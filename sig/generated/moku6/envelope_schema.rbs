@@ -1,0 +1,19 @@
+# Generated from lib/moku6/envelope_schema.rb with RBS::Inline
+
+module Moku6
+  # Builds the runtime event (envelope) validation JSON Schema from a definition.
+  # Shared by JsonSchemaGenerator and ExampleConsistencyRule (see design sections 8 / 12.2).
+  module EnvelopeSchema
+    TYPE_MAP: Hash[String, Hash[String, String]]
+
+    # : (Event event) -> Hash[String, untyped]
+    def self?.for: (Event event) -> Hash[String, untyped]
+
+    # The schema for the `metadata` object (the definition's fields).
+    # : (Event event) -> Hash[String, untyped]
+    def self?.metadata_schema: (Event event) -> Hash[String, untyped]
+
+    # : (Hash[String, untyped] f) -> Hash[String, untyped]
+    def self?.field_type: (Hash[String, untyped] f) -> Hash[String, untyped]
+  end
+end

@@ -1,0 +1,13 @@
+# Hand-written: Offense is a Struct, which rbs-inline cannot type precisely.
+module Moku6
+  class Offense
+    attr_accessor rule: String?
+    attr_accessor severity: Symbol
+    attr_accessor action: String?
+    attr_accessor file: String?
+    attr_accessor message: String?
+
+    def initialize: (?rule: String?, ?severity: Symbol, ?action: String?, ?file: String?, ?message: String?) -> void
+    def to_h: () -> Hash[Symbol, untyped]
+  end
+end

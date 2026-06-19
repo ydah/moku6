@@ -1,0 +1,15 @@
+# Generated from lib/moku6/rules/schema_rule.rb with RBS::Inline
+
+module Moku6
+  module Rules
+    class SchemaRule < BaseRule
+      SCHEMA_PATH: String
+
+      # : () -> untyped
+      def self.schemer: () -> untyped
+
+      # : (Event event) -> Array[Offense]
+      def check: (Event event) -> Array[Offense]
+    end
+  end
+end

@@ -1,0 +1,19 @@
+# Generated from lib/moku6/generators/cloud_events_generator.rb with RBS::Inline
+
+module Moku6
+  module Generators
+    # Emits a CloudEvents (v1.0, structured JSON mode) validation JSON Schema per
+    # action. The CloudEvents `type` maps to the action and `data` carries the
+    # definition's metadata (design section 13: CloudEvents conversion).
+    class CloudEventsGenerator < BaseGenerator
+      SPEC_VERSION: String
+
+      # : (String dir) -> String
+      def write: (String dir) -> String
+
+      private
+
+      def schema_for: (untyped e) -> untyped
+    end
+  end
+end

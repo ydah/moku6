@@ -1,0 +1,10 @@
+# Generated from lib/moku6/rules/retention_rule.rb with RBS::Inline
+
+module Moku6
+  module Rules
+    class RetentionRule < BaseRule
+      # : (Event event) -> Array[Offense]
+      def check: (Event event) -> Array[Offense]
+    end
+  end
+end

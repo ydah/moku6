@@ -1,0 +1,31 @@
+# Generated from lib/moku6/linter.rb with RBS::Inline
+
+module Moku6
+  class Linter
+    EVENT_RULES: Array[singleton(Rules::BaseRule)]
+
+    CATALOG_RULES: Array[singleton(Rules::BaseRule)]
+
+    @catalog: Catalog
+
+    @config: Config
+
+    # : (singleton(Rules::BaseRule) klass) -> Array[singleton(Rules::BaseRule)]
+    def self.register_event_rule: (singleton(Rules::BaseRule) klass) -> Array[singleton(Rules::BaseRule)]
+
+    # : (singleton(Rules::BaseRule) klass) -> Array[singleton(Rules::BaseRule)]
+    def self.register_catalog_rule: (singleton(Rules::BaseRule) klass) -> Array[singleton(Rules::BaseRule)]
+
+    # : () -> Array[singleton(Rules::BaseRule)]
+    def self.custom_event_rules: () -> Array[singleton(Rules::BaseRule)]
+
+    # : () -> Array[singleton(Rules::BaseRule)]
+    def self.custom_catalog_rules: () -> Array[singleton(Rules::BaseRule)]
+
+    # : (Catalog catalog, Config config) -> void
+    def initialize: (Catalog catalog, Config config) -> void
+
+    # : () -> Result
+    def run: () -> Result
+  end
+end

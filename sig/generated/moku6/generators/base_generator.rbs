@@ -1,0 +1,22 @@
+# Generated from lib/moku6/generators/base_generator.rb with RBS::Inline
+
+module Moku6
+  module Generators
+    class BaseGenerator
+      AUTOGEN_NOTE: String
+
+      @catalog: Catalog
+
+      @config: Config
+
+      # : (Catalog catalog, Config config) -> void
+      def initialize: (Catalog catalog, Config config) -> void
+
+      # : () -> String
+      def render: () -> String
+
+      # : (String path) -> String
+      def write: (String path) -> String
+    end
+  end
+end

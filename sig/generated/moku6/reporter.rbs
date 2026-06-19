@@ -1,0 +1,30 @@
+# Generated from lib/moku6/reporter.rb with RBS::Inline
+
+module Moku6
+  module Reporter
+    # : (String? format) -> untyped
+    def self.for: (String? format) -> untyped
+
+    module Text
+      # : (Result result) -> void
+      def self.report: (Result result) -> void
+    end
+
+    module Json
+      # : (Result result) -> void
+      def self.report: (Result result) -> void
+    end
+
+    # Review-friendly Markdown report (e.g. for posting as a PR comment).
+    module Markdown
+      # : (Result result) -> void
+      def self.report: (Result result) -> void
+
+      # : (Result result) -> String
+      def self.render: (Result result) -> String
+
+      # : (String title, Array[Offense] offenses) -> Array[String]
+      def self.section: (String title, Array[Offense] offenses) -> Array[String]
+    end
+  end
+end

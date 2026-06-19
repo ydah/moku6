@@ -1,0 +1,11 @@
+# Generated from lib/moku6/rules/uniqueness_rule.rb with RBS::Inline
+
+module Moku6
+  module Rules
+    class UniquenessRule < BaseRule
+      # catalog-level rule
+      # : (Catalog catalog) -> Array[Offense]
+      def check_catalog: (Catalog catalog) -> Array[Offense]
+    end
+  end
+end

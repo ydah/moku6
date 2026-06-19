@@ -1,0 +1,15 @@
+# Generated from lib/moku6/generators/ruby_generator.rb with RBS::Inline
+
+module Moku6
+  module Generators
+    # Emits Ruby constants for every action (design section 12.4).
+    class RubyGenerator < BaseGenerator
+      # : () -> String
+      def render: () -> String
+
+      private
+
+      def const_name: (untyped e) -> untyped
+    end
+  end
+end

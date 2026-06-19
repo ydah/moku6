@@ -1,0 +1,23 @@
+# Generated from lib/moku6/generators/outbox_generator.rb with RBS::Inline
+
+module Moku6
+  module Generators
+    # Emits a sample Rails transactional outbox for audit events: a migration,
+    # an ActiveRecord model, and a dispatcher (design section 13: Outbox sample).
+    # The files are a starting point and are meant to be edited.
+    class OutboxGenerator < BaseGenerator
+      FILES: Hash[String, Symbol]
+
+      # : (String dir) -> String
+      def write: (String dir) -> String
+
+      private
+
+      def migration: () -> untyped
+
+      def model: () -> untyped
+
+      def dispatcher: () -> untyped
+    end
+  end
+end

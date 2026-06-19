@@ -1,0 +1,5 @@
+# Generated from lib/moku6/version.rb with RBS::Inline
+
+module Moku6
+  VERSION: String
+end

@@ -1,0 +1,29 @@
+action: csv.exported
+label: CSV exported
+description: Recorded when a CSV containing personal data is exported
+
+category: export
+required: true
+
+actor:
+  required: true
+
+target:
+  type: report
+  required: true
+
+fields:
+  row_count:
+    type: integer
+    required: true
+    description: Number of exported rows
+
+privacy:
+  contains_personal_data: true
+
+visibility:
+  customer_visible: true
+  internal_only: false
+
+retention:
+  years: 5

@@ -1,0 +1,22 @@
+# Generated from lib/moku6/result.rb with RBS::Inline
+
+module Moku6
+  class Result
+    attr_reader offenses: Array[Offense]
+
+    # : (Array[Offense] offenses) -> void
+    def initialize: (Array[Offense] offenses) -> void
+
+    # : () -> Array[Offense]
+    def errors: () -> Array[Offense]
+
+    # : () -> Array[Offense]
+    def warnings: () -> Array[Offense]
+
+    # : () -> bool
+    def errors?: () -> bool
+
+    # : () -> bool
+    def empty?: () -> bool
+  end
+end

@@ -1,0 +1,10 @@
+# Generated from lib/moku6/rules/visibility_rule.rb with RBS::Inline
+
+module Moku6
+  module Rules
+    class VisibilityRule < BaseRule
+      # : (Event event) -> Array[Offense]
+      def check: (Event event) -> Array[Offense]
+    end
+  end
+end

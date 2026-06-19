@@ -1,0 +1,15 @@
+# Generated from lib/moku6/loader.rb with RBS::Inline
+
+module Moku6
+  class Loader
+    PERMITTED_CLASSES: Array[Class]
+
+    @catalog_dir: String
+
+    # : (String catalog_dir) -> void
+    def initialize: (String catalog_dir) -> void
+
+    # : () -> Catalog
+    def load: () -> Catalog
+  end
+end

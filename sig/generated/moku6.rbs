@@ -1,0 +1,9 @@
+# Generated from lib/moku6.rb with RBS::Inline
+
+module Moku6
+  class Error < StandardError
+  end
+
+  class UsageError < Error
+  end
+end

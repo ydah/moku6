@@ -1,0 +1,22 @@
+action: BadName
+label: Naming convention violation
+description: An event whose action violates the naming convention
+
+category: misc
+
+actor:
+  required: true
+
+target:
+  type: misc
+  required: true
+
+privacy:
+  contains_personal_data: false
+
+visibility:
+  customer_visible: false
+  internal_only: true
+
+retention:
+  years: 3

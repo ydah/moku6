@@ -1,28 +1,120 @@
 # Moku6
 
-TODO: Delete this and the text below, and describe your gem
+Define, lint, and document business-level audit events.
 
-Welcome to your new gem! In this directory, you'll find the files you need to be able to package up your Ruby library into a gem. Put your Ruby code in the file `lib/moku6`. To experiment with that code, run `bin/console` for an interactive prompt.
+`moku6` is not another audit log storage library.
+It helps teams define what should be recorded as audit events,
+how each event should be shaped, which fields are required,
+whether personal data must be hidden, and whether the event can be shown to customers.
+
+It is designed for SaaS teams that need consistent audit logs across multiple products.
 
 ## Installation
-
-TODO: Replace `UPDATE_WITH_YOUR_GEM_NAME_IMMEDIATELY_AFTER_RELEASE_TO_RUBYGEMS_ORG` with your gem name right after releasing it to RubyGems.org. Please do not do it earlier due to security reasons. Alternatively, replace this section with instructions to install your gem from git if you don't plan to release to RubyGems.org.
 
 Install the gem and add to the application's Gemfile by executing:
 
 ```bash
-bundle add UPDATE_WITH_YOUR_GEM_NAME_IMMEDIATELY_AFTER_RELEASE_TO_RUBYGEMS_ORG
+bundle add moku6
 ```
 
 If bundler is not being used to manage dependencies, install the gem by executing:
 
 ```bash
-gem install UPDATE_WITH_YOUR_GEM_NAME_IMMEDIATELY_AFTER_RELEASE_TO_RUBYGEMS_ORG
+gem install moku6
 ```
 
 ## Usage
 
-TODO: Write usage instructions here
+```bash
+moku6 init        # Generate the catalog/ and .moku6.yml scaffold
+moku6 lint        # Lint audit event definitions
+moku6 generate docs
+```
+
+### Commands
+
+```
+moku6 init                       # Generate the scaffold (catalog/ and config)
+moku6 lint                       # Lint definitions
+moku6 lint --format json         # Output results as JSON
+moku6 lint --strict              # Treat warnings as errors
+moku6 diff OLD NEW               # Detect breaking changes between two catalogs
+moku6 diff OLD NEW --format markdown --out report.md  # Review-friendly diff report
+moku6 generate docs              # Markdown overview
+moku6 generate schema            # Runtime JSON Schema
+moku6 generate typescript        # TypeScript types
+moku6 generate ruby              # Ruby constants
+moku6 generate bigquery          # BigQuery DDL
+moku6 generate cloudevents       # CloudEvents JSON Schema
+moku6 generate eventcatalog      # EventCatalog event docs
+moku6 generate openapi           # OpenAPI 3.1 document
+moku6 generate rails             # Ruby/Rails emitter SDK
+moku6 generate outbox            # Sample Rails transactional outbox
+moku6 generate examples          # Sample events
+moku6 generate all               # All core artifacts
+moku6 version                    # Show the version
+```
+
+### Common options
+
+| Option | Default | Description |
+|---|---|---|
+| `--catalog DIR` | `catalog` | Definition directory |
+| `--config FILE` | `.moku6.yml` | Config file |
+| `--out PATH` | (per artifact) | Output path (file or directory) |
+| `--format text\|json` | `text` | Output format for `lint` |
+
+### Exit codes
+
+| Code | Meaning |
+|---|---|
+| `0` | Success (no lint errors / generation succeeded) |
+| `1` | Lint detected an error |
+| `2` | Usage error (invalid arguments, missing file/directory, YAML parse failure) |
+
+### Audit event definition example
+
+```yaml
+action: employee.updated
+label: Employee updated
+description: Recorded when an employee's basic information is updated
+category: employee
+required: true
+actor: { required: true }
+target: { type: employee, required: true }
+fields:
+  employee_id: { type: string, required: true, description: ID of the updated employee }
+  changed_fields: { type: array, required: true, description: List of changed field names }
+privacy:
+  contains_personal_data: true
+  masked_fields: [before.email, after.email]
+visibility: { customer_visible: true, internal_only: false }
+retention: { years: 5 }
+```
+
+### GitHub Actions example for consumers
+
+An example of linting in the CI of each product repository that defines audit events.
+
+```yaml
+name: moku6
+on:
+  pull_request:
+jobs:
+  lint-audit-events:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+      - name: Install moku6
+        run: gem install moku6
+      - name: Lint audit event catalog
+        run: moku6 lint
+```
+
+> For Bundler-managed projects, add `gem "moku6"` to your `Gemfile` and run `bundle exec moku6 lint`.
 
 ## Development
 
@@ -32,7 +124,7 @@ To install this gem onto your local machine, run `bundle exec rake install`. To 
 
 ## Contributing
 
-Bug reports and pull requests are welcome on GitHub at https://github.com/[USERNAME]/moku6.
+Bug reports and pull requests are welcome on GitHub at https://github.com/ydah/moku6.
 
 ## License
 

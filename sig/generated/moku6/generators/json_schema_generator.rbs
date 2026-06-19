@@ -1,0 +1,12 @@
+# Generated from lib/moku6/generators/json_schema_generator.rb with RBS::Inline
+
+module Moku6
+  module Generators
+    # Emits a runtime event (envelope) validation JSON Schema per action.
+    # write(dir) takes a directory and writes multiple files.
+    class JsonSchemaGenerator < BaseGenerator
+      # : (String dir) -> String
+      def write: (String dir) -> String
+    end
+  end
+end

@@ -1,0 +1,23 @@
+# Generated from lib/moku6/initializer.rb with RBS::Inline
+
+module Moku6
+  # Backs `moku6 init`. Copies templates/init into ./ (never overwrites existing files).
+  class Initializer
+    TEMPLATE_DIR: String
+
+    @options: Hash[Symbol, untyped]
+
+    @dest_root: String
+
+    # : (?Hash[Symbol, untyped] options) -> void
+    def initialize: (?Hash[Symbol, untyped] options) -> void
+
+    # : () -> void
+    def run: () -> void
+
+    private
+
+    # : () -> Array[String]
+    def entries: () -> Array[String]
+  end
+end

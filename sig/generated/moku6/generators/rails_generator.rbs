@@ -1,0 +1,23 @@
+# Generated from lib/moku6/generators/rails_generator.rb with RBS::Inline
+
+module Moku6
+  module Generators
+    # Emits a Ruby SDK with one typed emitter method per action. Each method
+    # builds the canonical envelope and hands it to a configurable sink, so a
+    # Rails app can wire it to an outbox (design section 13: Rails SDK).
+    class RailsGenerator < BaseGenerator
+      # : () -> String
+      def render: () -> String
+
+      private
+
+      def sink_block: () -> untyped
+
+      def emitter_method: (untyped e) -> untyped
+
+      def method_name: (untyped e) -> untyped
+
+      def masked_fields: (untyped e) -> untyped
+    end
+  end
+end

@@ -1,0 +1,15 @@
+# Generated from lib/moku6/rules/label_description_rule.rb with RBS::Inline
+
+module Moku6
+  module Rules
+    class LabelDescriptionRule < BaseRule
+      # : (Event event) -> Array[Offense]
+      def check: (Event event) -> Array[Offense]
+
+      private
+
+      # : (untyped value) -> bool
+      def blank?: (untyped value) -> bool
+    end
+  end
+end

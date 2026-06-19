@@ -1,0 +1,20 @@
+# Generated from lib/moku6/generators/typescript_generator.rb with RBS::Inline
+
+module Moku6
+  module Generators
+    class TypeScriptGenerator < BaseGenerator
+      # : () -> String
+      def render: () -> String
+
+      private
+
+      def union_type: (untyped events) -> untyped
+
+      def interface: (untyped e) -> untyped
+
+      def iface_name: (untyped e) -> untyped
+
+      def ts: (untyped f) -> untyped
+    end
+  end
+end

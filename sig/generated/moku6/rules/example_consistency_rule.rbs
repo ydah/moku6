@@ -1,0 +1,18 @@
+# Generated from lib/moku6/rules/example_consistency_rule.rb with RBS::Inline
+
+module Moku6
+  module Rules
+    class ExampleConsistencyRule < BaseRule
+      # : (Event event) -> Array[Offense]
+      def check: (Event event) -> Array[Offense]
+
+      private
+
+      # : (Event event) -> Array[untyped]
+      def collect_examples: (Event event) -> Array[untyped]
+
+      # : (Event event) -> String?
+      def external_path: (Event event) -> String?
+    end
+  end
+end

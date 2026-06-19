@@ -1,0 +1,20 @@
+name: typecheck
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  typecheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+          bundler-cache: true
+      - run: bundle exec rbs -I sig validate
+      - run: bundle exec rbs-inline --output lib && git diff --exit-code sig/generated
+      - run: bundle exec steep check

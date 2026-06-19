@@ -1,0 +1,36 @@
+action: employee.updated
+label: Employee updated
+description: Recorded when an employee's basic information is updated
+
+category: employee
+required: true
+
+actor:
+  required: true
+
+target:
+  type: employee
+  required: true
+
+fields:
+  employee_id:
+    type: string
+    required: true
+    description: ID of the updated employee
+  changed_fields:
+    type: array
+    required: true
+    description: List of changed field names
+
+privacy:
+  contains_personal_data: true
+  masked_fields:
+    - before.email
+    - after.email
+
+visibility:
+  customer_visible: true
+  internal_only: false
+
+retention:
+  years: 5

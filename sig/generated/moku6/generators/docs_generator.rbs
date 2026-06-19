@@ -1,0 +1,18 @@
+# Generated from lib/moku6/generators/docs_generator.rb with RBS::Inline
+
+module Moku6
+  module Generators
+    class DocsGenerator < BaseGenerator
+      # : () -> String
+      def render: () -> String
+
+      private
+
+      def summary_table: () -> untyped
+
+      def detail: (untyped e) -> untyped
+
+      def yn: (untyped v) -> untyped
+    end
+  end
+end

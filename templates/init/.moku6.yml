@@ -1,0 +1,18 @@
+catalog_dir: catalog
+output_dir: generated
+
+naming:
+  # Allowed action pattern (default: namespace.verb)
+  pattern: '^[a-z0-9_]+(\.[a-z0-9_]+)+$'
+
+rules:
+  strict: false            # treat warnings as errors when true
+  warn_pii_field_names: true
+
+generators:
+  docs: { out: generated/docs/audit-events.md }
+  json_schema: { out: generated/schema }
+  typescript: { out: generated/typescript/audit-events.ts }
+  ruby: { out: generated/ruby/audit_events.rb }
+  bigquery: { out: generated/bigquery/audit_events.sql }
+  examples: { out: examples/generated }

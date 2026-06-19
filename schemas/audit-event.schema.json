@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://moku6/schemas/audit-event.schema.json",
+  "title": "Audit Event Definition",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["action", "label", "description", "category", "actor", "target", "privacy", "visibility", "retention"],
+  "properties": {
+    "action": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+(\\.[a-z0-9_]+)+$"
+    },
+    "label": { "type": "string", "minLength": 1 },
+    "description": { "type": "string", "minLength": 1 },
+    "category": { "type": "string", "minLength": 1 },
+    "required": { "type": "boolean" },
+    "actor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required"],
+      "properties": {
+        "required": { "type": "boolean" },
+        "type": { "type": "string" }
+      }
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "required"],
+      "properties": {
+        "type": { "type": "string" },
+        "required": { "type": "boolean" }
+      }
+    },
+    "fields": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "required"],
+        "properties": {
+          "type": {
+            "enum": ["string", "integer", "number", "boolean", "array", "object", "timestamp"]
+          },
+          "required": { "type": "boolean" },
+          "description": { "type": "string" },
+          "items": { "type": "object" }
+        }
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["contains_personal_data"],
+      "properties": {
+        "contains_personal_data": { "type": "boolean" },
+        "masked_fields": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "visibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["customer_visible", "internal_only"],
+      "properties": {
+        "customer_visible": { "type": "boolean" },
+        "internal_only": { "type": "boolean" }
+      }
+    },
+    "retention": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["years"],
+      "properties": {
+        "years": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "examples": {
+      "type": "array",
+      "items": { "type": "object" }
+    }
+  }
+}
