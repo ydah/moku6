@@ -1,4 +1,26 @@
+<div align="center">
+
 # Moku6
+
+<p align="center">
+  <a href="https://rubygems.org/gems/moku6"><img src="https://img.shields.io/gem/v/moku6?style=flat-square&amp;label=gem&amp;color=319e8c&amp;logo=rubygems&amp;logoColor=white" alt="RubyGems version"></a>
+  <a href="https://rubygems.org/gems/moku6"><img src="https://img.shields.io/gem/dt/moku6?style=flat-square&amp;label=downloads&amp;color=4d69af" alt="Total RubyGems downloads"></a>
+  <a href="moku6.gemspec"><img src="https://img.shields.io/badge/Ruby-3.1%2B-cc342d?style=flat-square&amp;logo=ruby&amp;logoColor=white" alt="Ruby &gt;= 3.1.0"></a>
+  <a href="https://github.com/ydah/moku6/actions/workflows/test.yml"><img src="https://img.shields.io/github/actions/workflow/status/ydah/moku6/test.yml?style=flat-square&amp;branch=main&amp;label=CI" alt="CI status"></a>
+  <a href="LICENSE.txt"><img src="https://img.shields.io/badge/license-MIT-356aa0?style=flat-square" alt="MIT license"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/ydah/moku6/actions/workflows/codeql.yml"><img src="https://img.shields.io/github/actions/workflow/status/ydah/moku6/codeql.yml?style=flat-square&amp;branch=main&amp;label=CodeQL" alt="CodeQL status"></a>
+  <a href="https://github.com/ydah/moku6/actions/workflows/zizmor.yml"><img src="https://img.shields.io/github/actions/workflow/status/ydah/moku6/zizmor.yml?style=flat-square&amp;branch=main&amp;label=zizmor" alt="zizmor status"></a>
+  <a href="https://github.com/ydah/moku6/issues"><img src="https://img.shields.io/github/issues/ydah/moku6?style=flat-square&amp;label=issues" alt="Open issues"></a>
+</p>
+
+<p align="center">
+  <a href="#installation">Installation</a> · <a href="#usage">Usage</a> · <a href="#development">Development</a> · <a href="#contributing">Contributing</a> · <a href="#license">License</a>
+</p>
+
+</div>
 
 Define, lint, and document business-level audit events.
 
