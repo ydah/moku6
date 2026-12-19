@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reference Guide | moku6</title>
+  <meta name="description" content="Describe the fields each event needs and specify how to handle personal data.">
+  <link rel="icon" href="../gem.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <nav aria-label="Project">
+    <a class="brand" href="../"><img src="../gem.svg" width="36" height="36" alt="">moku6</a>
+    <a href="https://github.com/ydah/moku6">GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main class="manual">
+  <aside><details open><summary>On this page</summary>
+<a href="#usage">Usage</a>
+<a class="sub" href="#usage-1">Commands</a>
+<a class="sub" href="#usage-2">Common options</a>
+<a class="sub" href="#usage-3">Exit codes</a>
+<a class="sub" href="#usage-4">Audit event definition example</a>
+<a class="sub" href="#usage-5">GitHub Actions example for consumers</a>
+</details></aside>
+  <article>
+    <h1>Reference Guide</h1>
+    <p>Examples and options from the <a href="https://github.com/ydah/moku6#readme">moku6 README on main</a>. Check the <a href="https://rubygems.org/gems/moku6">published version</a> for release availability.</p>
+<h2 id="usage">Usage</h2>
+<pre><code class="language-bash">moku6 init        # Generate the catalog/ and .moku6.yml scaffold
+moku6 lint        # Lint audit event definitions
+moku6 generate docs
+</code></pre>
+<h3 id="usage-1">Commands</h3>
+<pre><code>moku6 init                       # Generate the scaffold (catalog/ and config)
+moku6 lint                       # Lint definitions
+moku6 lint --format json         # Output results as JSON
+moku6 lint --strict              # Treat warnings as errors
+moku6 diff OLD NEW               # Detect breaking changes between two catalogs
+moku6 diff OLD NEW --format markdown --out report.md  # Review-friendly diff report
+moku6 generate docs              # Markdown overview
+moku6 generate schema            # Runtime JSON Schema
+moku6 generate typescript        # TypeScript types
+moku6 generate ruby              # Ruby constants
+moku6 generate bigquery          # BigQuery DDL
+moku6 generate cloudevents       # CloudEvents JSON Schema
+moku6 generate eventcatalog      # EventCatalog event docs
+moku6 generate openapi           # OpenAPI 3.1 document
+moku6 generate rails             # Ruby/Rails emitter SDK
+moku6 generate outbox            # Sample Rails transactional outbox
+moku6 generate examples          # Sample events
+moku6 generate all               # All core artifacts
+moku6 version                    # Show the version
+</code></pre>
+<h3 id="usage-2">Common options</h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--catalog DIR</code></td>
+<td><code>catalog</code></td>
+<td>Definition directory</td>
+</tr>
+<tr>
+<td><code>--config FILE</code></td>
+<td><code>.moku6.yml</code></td>
+<td>Config file</td>
+</tr>
+<tr>
+<td><code>--out PATH</code></td>
+<td>(per artifact)</td>
+<td>Output path (file or directory)</td>
+</tr>
+<tr>
+<td><code>--format text|json</code></td>
+<td><code>text</code></td>
+<td>Output format for <code>lint</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="usage-3">Exit codes</h3>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>Success (no lint errors / generation succeeded)</td>
+</tr>
+<tr>
+<td><code>1</code></td>
+<td>Lint detected an error</td>
+</tr>
+<tr>
+<td><code>2</code></td>
+<td>Usage error (invalid arguments, missing file/directory, YAML parse failure)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="usage-4">Audit event definition example</h3>
+<pre><code class="language-yaml">action: employee.updated
+label: Employee updated
+description: Recorded when an employee's basic information is updated
+category: employee
+required: true
+actor: { required: true }
+target: { type: employee, required: true }
+fields:
+  employee_id: { type: string, required: true, description: ID of the updated employee }
+  changed_fields: { type: array, required: true, description: List of changed field names }
+privacy:
+  contains_personal_data: true
+  masked_fields: [before.email, after.email]
+visibility: { customer_visible: true, internal_only: false }
+retention: { years: 5 }
+</code></pre>
+<h3 id="usage-5">GitHub Actions example for consumers</h3>
+<p>An example of linting in the CI of each product repository that defines audit events.</p>
+<pre><code class="language-yaml">name: moku6
+on:
+  pull_request:
+jobs:
+  lint-audit-events:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: &quot;3.3&quot;
+      - name: Install moku6
+        run: gem install moku6
+      - name: Lint audit event catalog
+        run: moku6 lint
+</code></pre>
+<blockquote>
+<p>For Bundler-managed projects, add <code>gem &quot;moku6&quot;</code> to your <code>Gemfile</code> and run <code>bundle exec moku6 lint</code>.</p>
+</blockquote>
+  </article>
+</main>
+<footer>
+  <a href="https://rubygems.org/gems/moku6">RubyGems</a>
+  <a href="https://github.com/ydah/moku6#readme">README</a>
+  <a href="https://github.com/ydah/moku6/issues">Issues</a>
+</footer>
+</body>
+</html>
